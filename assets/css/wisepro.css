@@ -1,0 +1,259 @@
+/* Wise Pro Academy — tokens (gerado do design system) */
+:root {
+  --navy-950: #040e1d;
+  --navy-900: #07172e;
+  --navy-800: #0f2440;
+  --navy-700: #1c3557;
+  --gold-500: #f4bd49;
+  --gold-600: #e0a52c;
+  --gold-300: #f9dc97;
+  --gold-700: #8a5f0a;
+  --gold-100: #fdf3dc;
+  --gold-hairline: rgba(244, 189, 73, 0.28);
+  --navy-glass: rgba(15, 36, 64, 0.62);
+  --surface-0: #ffffff;
+  --surface-50: #f6f7fb;
+  --surface-200: #e3e8f0;
+  --ink: #07172e;
+  --ink-muted: #4a5a70;
+  --on-dark: #ffffff;
+  --on-dark-muted: #a9b7ca;
+  --whatsapp: #128c4a;
+  --blueprint-line: rgba(120, 160, 220, 0.08);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-section-mobile: 64px;
+  --space-section: 104px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 32px rgba(7, 23, 46, 0.10);
+  --shadow-cta: 0 10px 28px rgba(244, 189, 73, 0.32);
+  --shadow-float: 0 8px 24px rgba(4, 14, 29, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(244, 189, 73, 0.28), 0 24px 60px rgba(4, 14, 29, 0.55);
+  --container: 1120px;
+  --container-narrow: 760px;
+  --font-display: Montserrat, "Arial Black", system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Wise Pro Academy — componentes das landing pages.
+   Depende das variáveis de tokens.css. Fontes: Montserrat (700, 800, 900) e Inter (400, 500, 600) do Google Fonts. */
+
+:root {
+  --gold-metal: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 45%, #c99331 100%);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-reveal: 700ms;
+}
+
+/* ---------- Superfícies ---------- */
+.wp-dark {
+  position: relative;
+  color: var(--on-dark);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(244, 189, 73, 0.10), rgba(244, 189, 73, 0) 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(40, 80, 140, 0.35), rgba(40, 80, 140, 0) 60%),
+    var(--navy-900);
+  overflow: hidden;
+}
+.wp-dark.wp-blueprint::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--blueprint-line) 1px, rgba(0, 0, 0, 0) 1px),
+    linear-gradient(90deg, var(--blueprint-line) 1px, rgba(0, 0, 0, 0) 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, rgba(0, 0, 0, 0) 75%);
+  pointer-events: none;
+}
+.wp-light { color: var(--ink); background: var(--surface-50); }
+.wp-white { color: var(--ink); background: var(--surface-0); }
+
+/* ---------- Tipografia ---------- */
+.wp-display, .wp-h2, .wp-h3, .wp-eyebrow, .wp-price { font-family: var(--font-display); }
+.wp-display { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.07; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+.wp-h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.17; font-weight: 800; margin: 0; }
+.wp-h3 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 0; }
+.wp-gold-text {
+  background: var(--gold-metal);
+  -webkit-background-clip: text; background-clip: text;
+  color: var(--gold-500);
+  -webkit-text-fill-color: rgba(0, 0, 0, 0);
+}
+.wp-lead { font-family: var(--font-body); font-size: 19px; line-height: 30px; }
+.wp-dark .wp-lead, .wp-dark .wp-muted { color: var(--on-dark-muted); }
+.wp-light .wp-muted, .wp-white .wp-muted { color: var(--ink-muted); }
+
+/* ---------- Eyebrow / selo ---------- */
+.wp-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-500);
+}
+.wp-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold-500); }
+.wp-light .wp-eyebrow, .wp-white .wp-eyebrow { color: var(--gold-700); }
+.wp-light .wp-eyebrow::before, .wp-white .wp-eyebrow::before { background: var(--gold-700); }
+
+.wp-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  font: 600 14px/20px var(--font-body);
+  color: var(--on-dark); background: var(--navy-glass);
+  border: 1px solid var(--gold-hairline);
+  backdrop-filter: blur(14px);
+}
+.wp-chip svg { width: 16px; height: 16px; stroke: var(--gold-500); }
+
+/* ---------- Botões ---------- */
+.wp-btn {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 18px 32px; border: 0; border-radius: var(--radius-md);
+  font: 700 16px/20px var(--font-display); letter-spacing: 0.04em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background var(--dur-base);
+}
+.wp-btn--gold { color: var(--ink); background: var(--gold-metal); box-shadow: var(--shadow-cta); }
+.wp-btn--gold::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  animation: wp-shimmer 3.6s var(--ease-out) infinite;
+}
+.wp-btn--gold:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(244, 189, 73, 0.42); }
+.wp-btn--outline { color: var(--gold-500); background: rgba(0, 0, 0, 0); border: 1px solid var(--gold-500); }
+.wp-btn--outline:hover { background: rgba(244, 189, 73, 0.08); }
+.wp-btn:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+.wp-btn svg { width: 18px; height: 18px; }
+.wp-btn-note { display: block; margin-top: 12px; font: 500 14px/20px var(--font-body); color: var(--on-dark-muted); }
+
+/* ---------- Cards ---------- */
+.wp-card {
+  position: relative; padding: 28px; border-radius: var(--radius-lg);
+  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base), box-shadow var(--dur-base);
+}
+.wp-dark .wp-card { background: var(--navy-glass); border: 1px solid var(--gold-hairline); backdrop-filter: blur(14px); }
+.wp-light .wp-card, .wp-white .wp-card { background: var(--surface-0); border: 1px solid var(--surface-200); box-shadow: var(--shadow-card); }
+.wp-card:hover { transform: translateY(-4px); }
+.wp-dark .wp-card:hover { border-color: rgba(244, 189, 73, 0.55); }
+.wp-card__icon {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px;
+  border-radius: 12px; background: rgba(244, 189, 73, 0.12); border: 1px solid var(--gold-hairline);
+}
+.wp-card__icon svg { width: 24px; height: 24px; stroke: var(--gold-500); }
+.wp-light .wp-card__icon svg, .wp-white .wp-card__icon svg { stroke: var(--gold-700); }
+.wp-card p { margin: 8px 0 0; font: 400 16px/26px var(--font-body); }
+
+/* ---------- Acordeão (módulos e perguntas frequentes) ---------- */
+.wp-acc { border-radius: var(--radius-md); overflow: hidden; }
+.wp-dark .wp-acc { background: var(--navy-glass); border: 1px solid var(--gold-hairline); }
+.wp-light .wp-acc, .wp-white .wp-acc { background: var(--surface-0); border: 1px solid var(--surface-200); }
+.wp-acc + .wp-acc { margin-top: 12px; }
+.wp-acc summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  padding: 20px 24px;
+}
+.wp-acc summary::-webkit-details-marker { display: none; }
+.wp-acc__num { font: 800 22px/1 var(--font-display); color: var(--gold-500); min-width: 34px; }
+.wp-light .wp-acc__num, .wp-white .wp-acc__num { color: var(--gold-700); }
+.wp-acc__title { font: 700 18px/24px var(--font-display); }
+.wp-acc__sub { display: block; margin-top: 2px; font: 400 15px/22px var(--font-body); color: var(--on-dark-muted); }
+.wp-light .wp-acc__sub, .wp-white .wp-acc__sub { color: var(--ink-muted); }
+.wp-acc__plus { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--gold-hairline); }
+.wp-acc__plus::before, .wp-acc__plus::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--gold-500);
+  transform: translate(-50%, -50%); transition: transform var(--dur-base) var(--ease-out);
+}
+.wp-acc__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.wp-acc[open] .wp-acc__plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.wp-acc__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-out); }
+.wp-acc[open] .wp-acc__body { grid-template-rows: 1fr; }
+.wp-acc__body > div { overflow: hidden; padding: 0 24px 0 76px; }
+.wp-acc__body ul { margin: 0 0 22px; padding: 0; list-style: none; }
+.wp-acc__body li { position: relative; padding-left: 22px; margin-top: 10px; font: 400 16px/24px var(--font-body); }
+.wp-acc__body li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid var(--gold-500); }
+.wp-light .wp-acc__body li::before, .wp-white .wp-acc__body li::before { border-color: var(--gold-700); }
+
+/* ---------- Passos ---------- */
+.wp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; counter-reset: step; }
+.wp-step { position: relative; padding-top: 64px; }
+.wp-step::before {
+  counter-increment: step; content: counter(step, decimal-leading-zero);
+  position: absolute; top: 0; left: 0; font: 900 44px/1 var(--font-display);
+  background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: rgba(0, 0, 0, 0);
+}
+.wp-step::after { content: ""; position: absolute; top: 22px; left: 72px; right: -12px; height: 1px; background: var(--gold-hairline); }
+.wp-step:last-child::after { display: none; }
+.wp-step p { margin: 6px 0 0; font: 400 15px/24px var(--font-body); }
+
+/* ---------- Cartão de oferta ---------- */
+.wp-offer {
+  position: relative; max-width: 480px; margin: 0 auto; padding: 48px 40px 40px; text-align: center;
+  border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--navy-800), var(--navy-900));
+  box-shadow: var(--shadow-glow); color: var(--on-dark);
+}
+.wp-offer::before {
+  content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 2px; background: var(--gold-metal);
+}
+.wp-offer__list { margin: 24px 0 28px; padding: 0; list-style: none; text-align: left; }
+.wp-offer__list li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--navy-700); font: 500 16px/24px var(--font-body); }
+.wp-offer__list svg { flex: none; width: 20px; height: 20px; stroke: var(--gold-500); }
+.wp-price { display: block; font-size: 64px; line-height: 1; font-weight: 900; letter-spacing: -0.02em; }
+.wp-price small { font-size: 22px; font-weight: 700; vertical-align: 26px; margin-right: 6px; }
+.wp-offer .wp-btn { width: 100%; margin-top: 24px; }
+.wp-offer__note { margin-top: 14px; font: 500 14px/20px var(--font-body); color: var(--on-dark-muted); }
+
+/* ---------- WhatsApp flutuante ---------- */
+.wp-wa {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px;
+  border-radius: var(--radius-pill); background: var(--whatsapp); color: var(--on-dark);
+  box-shadow: var(--shadow-float); text-decoration: none; font: 600 14px/18px var(--font-body);
+}
+.wp-wa__icon { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+.wp-wa__icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.6); animation: wp-pulse 2.4s var(--ease-out) infinite; }
+.wp-wa svg { width: 22px; height: 22px; fill: #ffffff; }
+
+/* ---------- Linktree ---------- */
+.wp-link {
+  position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 20px;
+  border-radius: var(--radius-md); background: var(--navy-glass); border: 1px solid var(--gold-hairline);
+  color: var(--on-dark); text-decoration: none; backdrop-filter: blur(14px);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-base), background var(--dur-base);
+}
+.wp-link + .wp-link { margin-top: 12px; }
+.wp-link:hover { transform: translateY(-2px); border-color: rgba(244, 189, 73, 0.6); background: rgba(15, 36, 64, 0.85); }
+.wp-link__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: rgba(244, 189, 73, 0.12); }
+.wp-link__icon svg { width: 22px; height: 22px; stroke: var(--gold-500); }
+.wp-link__text { flex: 1; }
+.wp-link__title { display: block; font: 700 16px/22px var(--font-display); }
+.wp-link__sub { display: block; font: 400 14px/20px var(--font-body); color: var(--on-dark-muted); }
+.wp-link__arrow { width: 18px; height: 18px; stroke: var(--gold-500); transition: transform var(--dur-base) var(--ease-out); }
+.wp-link:hover .wp-link__arrow { transform: translateX(4px); }
+.wp-link--featured { background: var(--gold-metal); color: var(--ink); border-color: rgba(0, 0, 0, 0); }
+.wp-link--featured .wp-link__sub { color: var(--navy-800); }
+.wp-link--featured .wp-link__icon { background: rgba(7, 23, 46, 0.12); }
+.wp-link--featured svg { stroke: var(--ink); }
+
+/* ---------- Movimento ---------- */
+.wp-reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+.wp-reveal.is-in { opacity: 1; transform: none; }
+@keyframes wp-shimmer { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+@keyframes wp-pulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes wp-draw { to { stroke-dashoffset: 0; } }
+.wp-draw path, .wp-draw line, .wp-draw polyline { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: wp-draw 2.4s var(--ease-out) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-reveal { opacity: 1; transform: none; transition: none; }
+  .wp-btn--gold::after, .wp-wa__icon::after { animation: none; display: none; }
+  .wp-draw path, .wp-draw line, .wp-draw polyline { animation: none; stroke-dashoffset: 0; }
+  .wp-card, .wp-btn, .wp-link { transition: none; }
+}

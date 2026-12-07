@@ -1,0 +1,170 @@
+/* Wise Pro Academy — layout das landing pages */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 26px; color: var(--ink); background: var(--navy-900); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; position: relative; }
+.narrow { max-width: var(--container-narrow); }
+.section { padding: var(--space-section) 0; position: relative; }
+.center { text-align: center; }
+.center .wp-eyebrow { justify-content: center; }
+.head { margin-bottom: var(--space-8); }
+.head .wp-h2 { margin-top: 12px; }
+.head p { margin: 14px 0 0; }
+.center .head p { margin-left: auto; margin-right: auto; max-width: 620px; }
+
+/* Header */
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background var(--dur-base), border-color var(--dur-base), backdrop-filter var(--dur-base); border-bottom: 1px solid rgba(0, 0, 0, 0); }
+.topbar.is-scrolled { background: rgba(4, 14, 29, 0.78); backdrop-filter: blur(14px); border-bottom-color: var(--gold-hairline); }
+.topbar .container { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--on-dark); font: 800 14px/1.1 var(--font-display); letter-spacing: 0.08em; }
+.brand img { width: 40px; height: 40px; object-fit: contain; }
+.brand small { display: block; font: 500 11px/1.3 var(--font-body); letter-spacing: 0.02em; color: var(--on-dark-muted); text-transform: none; }
+.topbar .wp-btn { min-height: 44px; padding: 12px 20px; font-size: 13px; }
+
+/* Hero */
+.hero { padding: 140px 0 96px; min-height: 100vh; display: flex; align-items: center; }
+.hero .container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.hero .wp-display { margin: 18px 0 20px; }
+.hero .wp-lead { margin: 0; max-width: 560px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 32px; }
+.hero-media { position: relative; justify-self: center; width: 100%; max-width: 440px; }
+.hero-media .draw { position: absolute; inset: -40px -50px -30px -60px; width: calc(100% + 110px); height: calc(100% + 70px); z-index: 0; }
+.hero-media .draw .line { stroke: var(--gold-500); stroke-width: 1.2; fill: none; opacity: 0.55; }
+.hero-media .draw .thin { stroke: var(--gold-hairline); stroke-width: 1; fill: none; }
+.photo-frame { position: relative; z-index: 1; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--gold-hairline); box-shadow: var(--shadow-glow); aspect-ratio: 4 / 5; background: var(--navy-800); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transform: scale(1.04); transition: transform 1.6s var(--ease-out); }
+.photo-frame.is-in img { transform: scale(1); }
+.photo-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 23, 46, 0) 55%, rgba(7, 23, 46, 0.75) 100%); }
+.float-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--navy-glass); border: 1px solid var(--gold-hairline); backdrop-filter: blur(16px); color: var(--on-dark); box-shadow: var(--shadow-float); }
+.float-card strong { display: block; font: 800 20px/1.1 var(--font-display); }
+.float-card span { font: 500 13px/1.3 var(--font-body); color: var(--on-dark-muted); }
+.float-card .stars { color: var(--gold-500); letter-spacing: 2px; font-size: 14px; }
+.float-card.a { left: -36px; bottom: 56px; animation: floaty 6s ease-in-out infinite; }
+.float-card.b { right: -28px; top: 40px; animation: floaty 7s ease-in-out infinite reverse; }
+.float-card .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(244, 189, 73, 0.14); }
+.float-card .ic svg { width: 22px; height: 22px; stroke: var(--gold-500); }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.scroll-hint { position: absolute; left: 50%; bottom: 28px; width: 22px; height: 36px; margin-left: -11px; border: 1.5px solid var(--gold-hairline); border-radius: 12px; }
+.scroll-hint::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--gold-500); animation: scrolly 1.8s var(--ease-out) infinite; }
+@keyframes scrolly { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+/* Transição */
+.bridge { background: var(--navy-950); padding: 72px 0; border-top: 1px solid var(--gold-hairline); border-bottom: 1px solid var(--gold-hairline); }
+.bridge p { margin: 0 auto; max-width: 860px; text-align: center; font: 700 clamp(22px, 3vw, 32px)/1.35 var(--font-display); color: var(--on-dark); }
+
+/* Problema */
+.split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+.pains { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pains li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: var(--radius-md); background: var(--surface-0); border: 1px solid var(--surface-200); box-shadow: var(--shadow-card); font-weight: 500; }
+.pains li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 8px; transform: rotate(45deg); background: var(--gold-700); }
+.punch { margin-top: 28px; padding: 22px 24px; border-radius: var(--radius-md); background: var(--navy-900); color: var(--on-dark); font-weight: 500; }
+.punch strong { color: var(--gold-500); }
+
+/* Solução */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+.compare .wp-card .tag { font: 700 12px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-500); }
+.compare .wp-card h3 { margin-top: 12px; }
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 36px; align-items: end; }
+.levels div { border-radius: 10px 10px 0 0; background: linear-gradient(180deg, rgba(244, 189, 73, 0.22), rgba(244, 189, 73, 0.04)); border: 1px solid var(--gold-hairline); border-bottom: 0; padding: 14px 12px; font: 700 13px/1.3 var(--font-display); color: var(--on-dark); transform-origin: bottom; }
+.levels div span { display: block; font: 500 12px/1.3 var(--font-body); color: var(--on-dark-muted); margin-top: 4px; }
+.levels-axis { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gold-hairline); font: 600 12px/1 var(--font-body); color: var(--on-dark-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Grades */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.topics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+@media (max-width: 960px) { .topics { grid-template-columns: repeat(2, 1fr); } }
+.topic { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--radius-md); background: var(--surface-0); border: 1px solid var(--surface-200); font: 600 15px/1.35 var(--font-body); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base); }
+.topic:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+.topic svg { flex: none; width: 22px; height: 22px; stroke: var(--gold-700); }
+
+/* Para quem */
+.who { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.who .wp-card { display: flex; gap: 16px; align-items: flex-start; padding: 22px; }
+.who .wp-card svg { flex: none; width: 24px; height: 24px; stroke: var(--gold-700); margin-top: 1px; }
+.who .wp-card p { margin: 0; font-weight: 500; }
+.not-for { margin-top: 24px; padding: 22px 24px; border-radius: var(--radius-md); border: 1px dashed #b9c3d1; color: var(--ink-muted); }
+.not-for strong { color: var(--ink); }
+.not-for ul { margin: 10px 0 0; padding-left: 18px; }
+
+/* Ancoragem */
+.anchor { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; margin-top: 16px; }
+.anchor .wp-card { text-align: center; padding: 36px 24px; }
+.anchor .big { display: block; font: 900 clamp(40px, 6vw, 60px)/1 var(--font-display); }
+.anchor .lbl { display: block; margin-top: 10px; color: var(--on-dark-muted); font-size: 15px; }
+.anchor .vs { font: 800 18px/1 var(--font-display); color: var(--gold-500); }
+
+/* Davi */
+.about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; }
+.about .photo-frame { aspect-ratio: 4 / 5; }
+.about p { color: var(--on-dark-muted); margin: 16px 0 0; }
+.about p strong { color: var(--on-dark); }
+.quote { margin: 28px 0 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--gold-500); font: 700 20px/1.4 var(--font-display); color: var(--on-dark); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.stat { padding: 18px 16px; border-radius: var(--radius-md); background: var(--navy-glass); border: 1px solid var(--gold-hairline); }
+.stat b { display: block; font: 900 34px/1 var(--font-display); }
+.stat span { display: block; margin-top: 8px; font: 500 13px/1.35 var(--font-body); color: var(--on-dark-muted); }
+
+/* Galeria */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 14px; }
+.gallery figure { margin: 0; border-radius: var(--radius-lg); overflow: hidden; position: relative; background: var(--surface-200); }
+.gallery figure:nth-child(1) { grid-row: span 2; grid-column: span 2; }
+.gallery figure:nth-child(8) { grid-column: span 2; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.gallery figure:hover img { transform: scale(1.06); }
+.gallery-note { margin-top: 18px; text-align: center; font-size: 14px; color: var(--ink-muted); }
+
+/* Oferta */
+.offer-wrap { display: grid; place-items: center; }
+
+/* CTA final */
+.final { text-align: center; padding: 120px 0; background: var(--navy-950); }
+.final .wp-h2 { font-size: clamp(28px, 4vw, 44px); max-width: 760px; margin: 14px auto 0; }
+.final p { margin: 14px auto 32px; color: var(--on-dark-muted); font-size: 19px; }
+
+/* Rodapé */
+.footer { background: var(--navy-950); border-top: 1px solid var(--gold-hairline); padding: 36px 0 110px; color: var(--on-dark-muted); font-size: 14px; }
+.footer .container { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer a { text-decoration: none; color: var(--on-dark-muted); transition: color var(--dur-fast); }
+.footer a:hover { color: var(--gold-500); }
+
+/* WhatsApp: escondido até sair do hero */
+.wp-wa { opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out); }
+.wp-wa.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Responsivo */
+@media (max-width: 960px) {
+  .hero { padding: 116px 0 72px; min-height: 0; }
+  .hero .container, .split, .about { grid-template-columns: 1fr; gap: 48px; }
+  .hero-media { max-width: 380px; }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  .levels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .scroll-hint { display: none; }
+}
+@media (max-width: 640px) {
+  .section { padding: var(--space-section-mobile) 0; }
+  .container { padding: 0 20px; }
+  .brand span { display: none; }
+  .topbar .wp-btn { padding: 10px 14px; font-size: 12px; }
+  .hero .wp-btn { width: 100%; }
+  .grid-3, .grid-2, .grid-4, .who, .compare { grid-template-columns: 1fr; }
+  .float-card.a { left: -8px; bottom: 24px; }
+  .float-card.b { right: -8px; top: 20px; }
+  .bridge { padding: 52px 0; }
+  .anchor { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .stat b { font-size: 26px; }
+  .levels { grid-template-columns: 1fr; }
+  .levels div { border-radius: 10px; border-bottom: 1px solid var(--gold-hairline); height: auto !important; }
+  .wp-acc__body > div { padding-left: 24px; }
+  .wp-step::after { display: none; }
+  .wp-offer { padding: 40px 22px 32px; }
+  .final { padding: 88px 0; }
+  .wp-wa { padding: 8px; }
+  .wp-wa .wa-label { display: none; }
+}
