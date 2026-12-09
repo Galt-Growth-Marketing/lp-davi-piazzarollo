@@ -542,11 +542,9 @@ a { color: inherit; }
 @media (max-width: 640px) { .hero--center .chips { justify-content: flex-start; } }
 
 /* Assessoria: imagem de estratégia + David no quadro menor */
-.hero--call .call__main img { object-position: center 45%; filter: saturate(0.9); }
-.hero--call .call__main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 14, 29, 0.05) 45%, rgba(4, 14, 29, 0.7) 100%); pointer-events: none; }
-.hero--call .call__name, .hero--call .call__self { z-index: 1; }
-.call__self--host { overflow: hidden; background: var(--navy-800); }
-.call__self--host img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.call__self--host span { left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; background: linear-gradient(180deg, transparent, rgba(4, 14, 29, 0.85)); color: var(--on-dark); font-size: 10px; }
-@media (max-width: 640px) { .call__self--host span { display: none; } }
-.hero--call .call__name { top: 12px; bottom: auto; max-width: 52%; }
+.hero--call .call__main img { object-position: 58% center; }
+.hero--call .call__main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 14, 29, 0) 55%, rgba(4, 14, 29, 0.45) 100%); pointer-events: none; }
+
+/* Online: print da área de membros */
+.hero--platform .hero-media--wide { max-width: 620px; }
+.platform__shot img { display: block; width: 100%; height: auto; }
